@@ -98,6 +98,12 @@ export default async function ShopPage({
           </div>
         </div>
 
+        {shop.description && (
+          <p className="mt-5 rounded-xl bg-sand p-4 text-sm leading-relaxed text-dim">
+            {shop.description}
+          </p>
+        )}
+
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl bg-sand p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-dim">

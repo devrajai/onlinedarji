@@ -81,6 +81,8 @@ The CSV columns map to the shop schema:
 
 The `GEMINI_API_KEY` repo secret is used only by `.github/workflows/gemini-enrich.yml`. On a change to `data/shops.json` it adds a short `description` and `tags` to each shop and commits the result.
 
+The script **discovers the model at runtime** — it asks the API which `flash` models exist and walks down the list when one is retired (404), out of quota (429) or unavailable (5xx). So when Google retires a model, the workflow keeps working without a code change. It currently resolves to `gemini-3.5-flash-lite` on this key.
+
 ```bash
 GEMINI_API_KEY=... node scripts/gemini-enrich.mjs
 ```

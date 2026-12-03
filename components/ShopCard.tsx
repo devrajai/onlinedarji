@@ -67,6 +67,12 @@ export default function ShopCard({ shop }: { shop: Shop }) {
         )}
       </div>
 
+      {shop.description && (
+        <p className="line-clamp-2 text-xs leading-relaxed text-dim">
+          {shop.description}
+        </p>
+      )}
+
       <div className="space-y-1 text-sm text-dim">
         <p>
           {shop.locality} &middot; {shop.pincode}

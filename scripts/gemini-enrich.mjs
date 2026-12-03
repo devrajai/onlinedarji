@@ -13,16 +13,27 @@
  * output is committed as static JSON, so the site works with zero API key and
  * zero cost even if the key is later removed or becomes paid.
  *
+ * Model selection is dynamic: it asks the API which models are available and
+ * picks the newest "flash" model. That way the workflow keeps working when
+ * Google retires a model, without touching this file.
+ *
  * Usage:
  *   GEMINI_API_KEY=... node scripts/gemini-enrich.mjs
- *   GEMINI_MODEL=gemini-2.0-flash node scripts/gemini-enrich.mjs --force
+ *   GEMINI_MODEL=gemini-x-flash node scripts/gemini-enrich.mjs --force
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.0-flash";
 const FORCE = process.argv.includes("--force");
 const PATH = "data/shops.json";
+const API = "https://generativelanguage.googleapis.com/v1beta";
+
+const FALLBACK_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-1.5-flash",
+];
 
 if (!existsSync(PATH)) {
   console.error("missing " + PATH);
@@ -32,15 +43,38 @@ if (!existsSync(PATH)) {
 const shops = JSON.parse(readFileSync(PATH, "utf8"));
 
 if (!KEY) {
-  console.log("GEMINI_API_KEY not set — skipping enrichment. Site will use existing data.");
+  console.log(
+    "GEMINI_API_KEY not set — skipping enrichment. Site keeps using existing data."
+  );
   process.exit(0);
 }
 
-const endpoint =
-  "https://generativelanguage.googleapis.com/v1beta/models/" +
-  MODEL +
-  ":generateContent?key=" +
-  encodeURIComponent(KEY);
+/** Ask the API which flash models exist, newest version first. */
+async function discoverModels() {
+  try {
+    const res = await fetch(
+      API + "/models?key=" + encodeURIComponent(KEY) + "&pageSize=1000"
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    const names = (data.models || [])
+      .filter((m) =>
+        (m.supportedGenerationMethods || []).includes("generateContent")
+      )
+      .map((m) => String(m.name || "").replace(/^models\//, ""))
+      .filter((n) => n.includes("flash"))
+      .filter((n) => !n.includes("image") && !n.includes("tts"));
+
+    const version = (n) => {
+      const m = n.match(/gemini-(\d+)(?:\.(\d+))?/);
+      return m ? parseFloat(m[1] + "." + (m[2] || "0")) : 0;
+    };
+
+    return names.sort((a, b) => version(b) - version(a));
+  } catch {
+    return [];
+  }
+}
 
 function promptFor(shop) {
   const facts = {
@@ -68,60 +102,94 @@ function promptFor(shop) {
   ].join("\n");
 }
 
-async function enrich(shop) {
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: promptFor(shop) }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 220 },
-    }),
-  });
+async function callModel(model, shop) {
+  const res = await fetch(
+    API + "/models/" + model + ":generateContent?key=" + encodeURIComponent(KEY),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: promptFor(shop) }] }],
+        generationConfig: { temperature: 0.2, maxOutputTokens: 220 },
+      }),
+    }
+  );
 
   if (!res.ok) {
     const detail = await res.text();
-    throw new Error("HTTP " + res.status + " " + detail.slice(0, 200));
+    const err = new Error("HTTP " + res.status + " " + detail.slice(0, 160));
+    err.status = res.status;
+    throw err;
   }
 
   const data = await res.json();
   const text =
-    data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+    data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
+    "";
 
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new Error("no JSON in response");
 
   const parsed = JSON.parse(match[0]);
-  const description = String(parsed.description || "").slice(0, 300);
-  const tags = Array.isArray(parsed.tags)
-    ? parsed.tags.slice(0, 5).map((t) => String(t).slice(0, 30))
-    : [];
-
-  return { description, tags };
+  return {
+    description: String(parsed.description || "").slice(0, 300),
+    tags: Array.isArray(parsed.tags)
+      ? parsed.tags.slice(0, 5).map((t) => String(t).slice(0, 30))
+      : [],
+  };
 }
 
+// Build the model queue: explicit env, then discovered, then known fallbacks.
+let modelQueue = [];
+if (process.env.GEMINI_MODEL) {
+  modelQueue.push(process.env.GEMINI_MODEL);
+}
+const discovered = await discoverModels();
+modelQueue = [...new Set([...modelQueue, ...discovered, ...FALLBACK_MODELS])];
+
+console.log("model queue: " + modelQueue.slice(0, 5).join(" -> "));
+
+let activeModel = modelQueue[0];
 let changed = 0;
 let failed = 0;
 
 for (const shop of shops) {
   if (!FORCE && shop.description) continue;
 
-  try {
-    const { description, tags } = await enrich(shop);
-    if (description) {
-      shop.description = description;
-      shop.tags = tags;
-      changed++;
-      console.log("ok   " + shop.id + " " + shop.name);
+  let done = false;
+
+  for (const model of modelQueue) {
+    try {
+      const { description, tags } = await callModel(model, shop);
+      if (description) {
+        shop.description = description;
+        shop.tags = tags;
+        changed++;
+        if (model !== activeModel) {
+          activeModel = model;
+          console.log("switched to model: " + model);
+        }
+        console.log("ok   " + shop.id + " " + shop.name);
+        done = true;
+      }
+      break;
+    } catch (err) {
+      const retryable = err.status === 404 || err.status === 400;
+      if (!retryable) {
+        console.warn("fail " + shop.id + ": " + err.message);
+        break;
+      }
+      // model gone — try the next one
     }
-  } catch (err) {
-    failed++;
-    console.warn("fail " + shop.id + ": " + err.message);
   }
 
-  await new Promise((r) => setTimeout(r, 400));
+  if (!done) failed++;
+  await new Promise((r) => setTimeout(r, 350));
 }
 
 writeFileSync(PATH, JSON.stringify(shops, null, 2) + "\n", "utf8");
-console.log("done. updated " + changed + ", failed " + failed + ", total " + shops.length);
+console.log(
+  "done. model=" + activeModel + " updated=" + changed + " failed=" + failed + " total=" + shops.length
+);
 
 if (failed > 0 && changed === 0) process.exit(1);

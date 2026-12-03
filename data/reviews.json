@@ -1,0 +1,37 @@
+[
+  {
+    "shop_id": "D0001",
+    "name": "Rakesh",
+    "rating": 5,
+    "comment": "Suit ki fitting ekdum perfect thi. 38 saal ka tajurba dikh raha hai.",
+    "date": "2026-11-20"
+  },
+  {
+    "shop_id": "D0001",
+    "name": "Priya",
+    "rating": 4,
+    "comment": "Kaam achha, thoda time laga.",
+    "date": "2026-11-02"
+  },
+  {
+    "shop_id": "D0002",
+    "name": "Sneha",
+    "rating": 5,
+    "comment": "Blouse fitting bahut achhi thi, dobara jaungi.",
+    "date": "2026-11-15"
+  },
+  {
+    "shop_id": "D0003",
+    "name": "Kavita",
+    "rating": 5,
+    "comment": "Ghar se kaam karti hai, rate bhi sahi aur samay pe de diya.",
+    "date": "2026-10-28"
+  },
+  {
+    "shop_id": "M0001",
+    "name": "Amit",
+    "rating": 4,
+    "comment": "Joote ka sole badal diya, mazboot hai.",
+    "date": "2026-11-10"
+  }
+]

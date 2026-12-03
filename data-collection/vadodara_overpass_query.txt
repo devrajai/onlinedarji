@@ -1,0 +1,9 @@
+[out:csv(::lat,::lon,name,craft,shop,phone,addr:street;true;"|")];
+(
+  nwr["craft"="tailor"](22.25,73.10,22.41,73.30);
+  nwr["shop"="tailor"](22.25,73.10,22.41,73.30);
+  nwr["craft"="dressmaker"](22.25,73.10,22.41,73.30);
+  nwr["shop"="shoe_repair"](22.25,73.10,22.41,73.30);
+  nwr["craft"="shoemaker"](22.25,73.10,22.41,73.30);
+);
+out center;

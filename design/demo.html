@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohalla Darzi &amp; Mochi — Apne area ke kaarigar dhoondo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@300;400;500;600;700&family=Azeret+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf6f0;
+    --bg-2:#f3ece2;
+    --surface:#fffdfa;
+    --surface-2:#fbf4ea;
+    --border:rgba(60,40,20,0.12);
+    --border-strong:rgba(60,40,20,0.22);
+    --text:#2a211a;
+    --text-dim:#7a6a5b;
+    --text-faint:#a3948a;
+    --clay:#c2410c;
+    --clay-dim:#fbe9dd;
+    --sage:#4d7c0f;
+    --sage-dim:#eaf3d8;
+    --gold:#b45309;
+    --gold-dim:#fdf0d8;
+    --shadow:0 1px 2px rgba(60,40,20,0.05), 0 8px 24px -12px rgba(60,40,20,0.18);
+    --shadow-lg:0 2px 4px rgba(60,40,20,0.06), 0 24px 48px -20px rgba(60,40,20,0.28);
+    --radius:16px;
+    --radius-sm:10px;
+    --font-head:'Baloo 2', system-ui, sans-serif;
+    --font-body:'Hind', system-ui, sans-serif;
+    --font-mono:'Azeret Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1a1613;
+      --bg-2:#221c17;
+      --surface:#241d18;
+      --surface-2:#2c241d;
+      --border:rgba(255,235,215,0.10);
+      --border-strong:rgba(255,235,215,0.20);
+      --text:#f3ebe0;
+      --text-dim:#b9a795;
+      --text-faint:#8a7a6b;
+      --clay:#f08a5a;
+      --clay-dim:#3a2418;
+      --sage:#a3c96a;
+      --sage-dim:#26301a;
+      --gold:#e0a94a;
+      --gold-dim:#3a2e18;
+      --shadow:0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+      --shadow-lg:0 2px 4px rgba(0,0,0,0.4), 0 24px 48px -20px rgba(0,0,0,0.7);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    background-image:
+      radial-gradient(circle at 12% -5%, rgba(194,65,12,0.06), transparent 42%),
+      radial-gradient(circle at 92% 8%, rgba(77,124,15,0.06), transparent 40%);
+    color:var(--text);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 0;gap:12px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:44px;height:44px;border-radius:13px;
+    background:linear-gradient(145deg,var(--clay),var(--gold));
+    display:grid;place-items:center;flex:0 0 auto;
+    box-shadow:var(--shadow);
+  }
+  .brand-mark svg{width:26px;height:26px}
+  .brand-name{font-family:var(--font-head);font-weight:800;font-size:1.35rem;letter-spacing:-0.01em;line-height:1.1}
+  .brand-tag{font-size:.78rem;color:var(--text-dim);font-weight:400}
+  .top-cta{
+    font-family:var(--font-head);font-weight:700;font-size:.92rem;
+    background:var(--sage);color:#fff;text-decoration:none;
+    padding:10px 18px;border-radius:999px;box-shadow:var(--shadow);
+    transition:transform .15s ease, box-shadow .15s ease;white-space:nowrap;
+  }
+  .top-cta:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:30px 28px 26px;
+    box-shadow:var(--shadow-lg);
+    position:relative;overflow:hidden;
+    margin-bottom:26px;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    border-radius:50%;background:radial-gradient(circle,rgba(194,65,12,0.10),transparent 70%);
+  }
+  .eyebrow{
+    font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--clay);font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay)}
+  .hero h1{
+    font-family:var(--font-head);font-weight:800;font-size:clamp(1.7rem,4.5vw,2.6rem);
+    line-height:1.08;letter-spacing:-0.02em;margin-bottom:10px;max-width:20ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--clay)}
+  .hero p{color:var(--text-dim);font-size:1.02rem;max-width:52ch;margin-bottom:20px}
+
+  /* search */
+  .search{
+    display:flex;gap:10px;background:var(--surface-2);
+    border:1.5px solid var(--border-strong);border-radius:14px;
+    padding:8px;max-width:560px;align-items:center;
+  }
+  .search .pin{flex:0 0 auto;padding-left:8px;color:var(--clay);display:grid;place-items:center}
+  .search input{
+    flex:1;border:0;background:transparent;outline:none;
+    font-family:var(--font-body);font-size:1rem;color:var(--text);min-width:0;padding:8px 0;
+  }
+  .search input::placeholder{color:var(--text-faint)}
+  .search button{
+    font-family:var(--font-head);font-weight:700;font-size:.95rem;
+    background:var(--clay);color:#fff;border:0;border-radius:9px;
+    padding:11px 20px;cursor:pointer;transition:background .15s ease;white-space:nowrap;
+  }
+  .search button:hover{background:var(--gold)}
+  .hero-note{font-size:.82rem;color:var(--text-faint);margin-top:12px;display:flex;align-items:center;gap:7px}
+  .hero-note svg{width:15px;height:15px;flex:0 0 auto}
+
+  /* ---------- Chips ---------- */
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{
+    font-family:var(--font-body);font-weight:600;font-size:.88rem;
+    border:1.5px solid var(--border-strong);background:var(--surface);
+    color:var(--text-dim);padding:8px 16px;border-radius:999px;cursor:pointer;
+    transition:all .15s ease;display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip:hover{border-color:var(--clay);color:var(--clay)}
+  .chip.active{background:var(--clay);border-color:var(--clay);color:#fff}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--sage)}
+  .chip.active .dot{background:#fff}
+
+  /* ---------- Map ---------- */
+  .mapcard{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);margin-bottom:26px;
+  }
+  .mapcard .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+  .mapcard .head h3{font-family:var(--font-head);font-weight:700;font-size:1.05rem}
+  .mapcard .head span{font-family:var(--font-mono);font-size:.72rem;color:var(--text-faint);letter-spacing:.05em}
+  .map{
+    position:relative;height:200px;border-radius:12px;overflow:hidden;
+    background:
+      linear-gradient(0deg,var(--bg-2),var(--bg-2)),
+      repeating-linear-gradient(0deg,transparent 0 27px,var(--border) 27px 28px),
+      repeating-linear-gradient(90deg,transparent 0 27px,var(--border) 27px 28px);
+    background-blend-mode:normal;
+    border:1px solid var(--border);
+  }
+  .road{position:absolute;background:var(--surface);border:1px solid var(--border-strong);border-radius:4px}
+  .road.h{height:10px;left:0;right:0}
+  .road.v{width:10px;top:0;bottom:0}
+  .mpin{
+    position:absolute;width:30px;height:30px;border-radius:50% 50% 50% 4px;
+    transform:translate(-50%,-100%) rotate(45deg);
+    display:grid;place-items:center;box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .15s ease;border:2px solid var(--surface);
+  }
+  .mpin span{transform:rotate(-45deg);font-family:var(--font-mono);font-size:.6rem;color:#fff;font-weight:600}
+  .mpin.darzi{background:var(--clay)}
+  .mpin.mochi{background:var(--sage)}
+  .mpin:hover{transform:translate(-50%,-100%) rotate(45deg) scale(1.15);z-index:5}
+  .map-legend{display:flex;gap:16px;margin-top:12px;font-size:.8rem;color:var(--text-dim);flex-wrap:wrap}
+  .map-legend b{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+  .lg-dot{width:10px;height:10px;border-radius:50%}
+  .lg-dot.d{background:var(--clay)}
+  .lg-dot.m{background:var(--sage)}
+
+  /* ---------- Festival banner ---------- */
+  .festival{
+    background:linear-gradient(120deg,var(--gold-dim),var(--clay-dim));
+    border:1px solid var(--border-strong);border-radius:var(--radius);
+    padding:18px 20px;margin-bottom:26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  }
+  .festival .ico{
+    width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:var(--surface);
+    display:grid;place-items:center;box-shadow:var(--shadow);
+  }
+  .festival .ico svg{width:26px;height:26px}
+  .festival .txt{flex:1;min-width:200px}
+  .festival .txt strong{font-family:var(--font-head);font-weight:700;font-size:1.05rem;display:block}
+  .festival .txt p{font-size:.88rem;color:var(--text-dim)}
+  .festival .cta{
+    font-family:var(--font-head);font-weight:700;font-size:.9rem;text-decoration:none;
+    background:var(--gold);color:#fff;padding:10px 18px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* ---------- Section head ---------- */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--font-head);font-weight:800;font-size:1.4rem;letter-spacing:-0.01em}
+  .sec-head .count{font-family:var(--font-mono);font-size:.78rem;color:var(--text-faint)}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:34px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    animation:fadeUp .5s ease both;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .card-top{display:flex;gap:13px;align-items:flex-start}
+  .avatar{
+    width:52px;height:52px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+    font-family:var(--font-head);font-weight:800;font-size:1.3rem;color:#fff;
+  }
+  .avatar.d{background:linear-gradient(145deg,var(--clay),var(--gold))}
+  .avatar.m{background:linear-gradient(145deg,var(--sage),#7ba428)}
+  .card-name{font-family:var(--font-head);font-weight:700;font-size:1.12rem;line-height:1.2}
+  .card-sub{font-size:.84rem;color:var(--text-dim);display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:2px}
+  .verified{color:var(--sage);display:inline-flex;align-items:center;gap:3px;font-weight:600}
+  .verified svg{width:13px;height:13px}
+  .stars{color:var(--gold);font-size:.82rem;font-weight:600;white-space:nowrap}
+  .stars span{color:var(--text-faint);font-weight:400}
+
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{
+    font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:7px;
+    background:var(--surface-2);color:var(--text-dim);border:1px solid var(--border);
+  }
+  .tag.exp{background:var(--clay-dim);color:var(--clay);border-color:transparent}
+  .tag.fit{background:var(--gold-dim);color:var(--gold);border-color:transparent}
+  .tag.home{background:var(--sage-dim);color:var(--sage);border-color:transparent}
+
+  .meta{font-size:.83rem;color:var(--text-dim);display:flex;flex-direction:column;gap:4px}
+  .meta .row{display:flex;gap:8px;align-items:flex-start}
+  .meta svg{width:14px;height:14px;flex:0 0 auto;margin-top:3px;color:var(--text-faint)}
+
+  .card-actions{display:flex;gap:9px;margin-top:auto;padding-top:4px}
+  .btn{
+    flex:1;text-align:center;text-decoration:none;font-family:var(--font-head);font-weight:700;
+    font-size:.92rem;padding:11px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;
+    transition:transform .14s ease, background .14s ease;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn-call{background:var(--clay);color:#fff}
+  .btn-call:hover{background:var(--gold);transform:translateY(-1px)}
+  .btn-wa{background:var(--sage);color:#fff}
+  .btn-wa:hover{transform:translateY(-1px);filter:brightness(1.08)}
+
+  .empty{
+    grid-column:1/-1;text-align:center;padding:44px 20px;color:var(--text-faint);
+    border:1.5px dashed var(--border-strong);border-radius:var(--radius);font-size:.95rem;
+  }
+
+  /* ---------- How it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:34px}
+  .step{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);position:relative;
+  }
+  .step .num{
+    font-family:var(--font-mono);font-weight:600;font-size:.8rem;color:var(--clay);
+    display:block;margin-bottom:10px;letter-spacing:.05em;
+  }
+  .step h3{font-family:var(--font-head);font-weight:700;font-size:1.05rem;margin-bottom:6px}
+  .step p{font-size:.88rem;color:var(--text-dim)}
+
+  /* ---------- Owner CTA ---------- */
+  .owner{
+    background:var(--text);color:var(--bg);border-radius:24px;padding:32px 28px;
+    display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    margin-bottom:34px;position:relative;overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){.owner{background:var(--surface-2);color:var(--text)}}
+  .owner::after{
+    content:"";position:absolute;left:-40px;bottom:-70px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(194,65,12,0.35),transparent 70%);
+  }
+  .owner .txt{flex:1;min-width:240px;position:relative;z-index:1}
+  .owner h2{font-family:var(--font-head);font-weight:800;font-size:1.5rem;margin-bottom:8px;letter-spacing:-0.01em}
+  .owner p{font-size:.95rem;opacity:.82;max-width:46ch}
+  .owner .free{
+    display:inline-block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:600;
+  }
+  .owner .btns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+  .owner .btns a{
+    font-family:var(--font-head);font-weight:700;font-size:.95rem;text-decoration:none;
+    padding:12px 22px;border-radius:999px;white-space:nowrap;
+  }
+  .owner .b1{background:var(--gold);color:#1a1613}
+  .owner .b2{background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.9}
+
+  footer{
+    text-align:center;padding:26px 0 40px;color:var(--text-faint);font-size:.82rem;
+    border-top:1px solid var(--border);
+  }
+  footer b{color:var(--text-dim);font-weight:600}
+  .note-demo{
+    max-width:1080px;margin:0 auto 20px;padding:12px 18px;
+    background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:12px;
+    font-size:.82rem;color:var(--text-dim);text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l1.6 4.3L18 8l-3.2 3 .9 4.6L12 13.4 8.3 15.6l.9-4.6L6 8l4.4-1.7z" opacity="0.0"/>
+          <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+          <path d="M9 6h6a5 5 0 0 1 0 10h-2M9 18h5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Mohalla Darzi &amp; Mochi</div>
+        <div class="brand-tag">Apne ilaake ke kaarigar, ek jagah</div>
+      </div>
+    </div>
+    <a href="#list" class="top-cta">Dukandaar? Free list karo</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">Mohalla directory &middot; ab live</span>
+    <h1>Apne <em>aas-paas</em> ka darzi aur mochi, seedha call karo.</h1>
+    <p>Ghar ke paas chhota shop ho ya koi ghar se kaam karne wali didi — sab yahan map pe. Fitting, blouse, zip, sole change — jo bhi kaam, sahi haath milta hai.</p>
+    <form class="search" onsubmit="return false;">
+      <span class="pin">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </span>
+      <input id="q" type="text" placeholder="Pincode ya mohalla likho — jaise 110006, Karol Bagh" aria-label="Apna pincode ya mohalla likho">
+      <button type="button" onclick="document.getElementById('q').focus()">Dhoondo</button>
+    </form>
+    <div class="hero-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      Har listing hamari team khud shop pe jaake verify karti hai — photo, kaam aur rate list ke saath.
+    </div>
+  </section>
+
+  <!-- CHIPS -->
+  <div class="chips" id="chips">
+    <button class="chip active" data-filter="all">Sab dikhao</button>
+    <button class="chip" data-filter="darzi"><span class="dot"></span>Darzi</button>
+    <button class="chip" data-filter="mochi"><span class="dot"></span>Mochi</button>
+    <button class="chip" data-filter="home">Ghar se kaam</button>
+    <button class="chip" data-filter="ladies">Ladies tailor</button>
+    <button class="chip" data-filter="fitting">Fitting expert</button>
+    <button class="chip" data-filter="festival">Festival ready</button>
+  </div>
+
+  <!-- MAP -->
+  <div class="mapcard">
+    <div class="head">
+      <h3>Ilaake ka naksha</h3>
+      <span id="mapcount">11 kaarigar &middot; 2 km ke andar</span>
+    </div>
+    <div class="map" id="map">
+      <div class="road h" style="top:70px"></div>
+      <div class="road h" style="top:140px"></div>
+      <div class="road v" style="left:33%"></div>
+      <div class="road v" style="left:66%"></div>
+      <div class="mpin darzi" style="left:20%;top:34%" title="Sharma Tailors"><span>D</span></div>
+      <div class="mpin darzi" style="left:47%;top:24%" title="Ayesha Ladies Tailor"><span>D</span></div>
+      <div class="mpin mochi" style="left:74%;top:40%" title="Raju Mochi"><span>M</span></div>
+      <div class="mpin darzi" style="left:28%;top:72%" title="Gupta Tailors"><span>D</span></div>
+      <div class="mpin mochi" style="left:60%;top:80%" title="Bhola Cobbler"><span>M</span></div>
+      <div class="mpin darzi" style="left:85%;top:70%" title="Meena Ghar Silai"><span>D</span></div>
+    </div>
+    <div class="map-legend">
+      <b><span class="lg-dot d"></span>Darzi / silai</b>
+      <b><span class="lg-dot m"></span>Mochi / shoe repair</b>
+      <span>Pin pe tap karke naam dekho</span>
+    </div>
+  </div>
+
+  <!-- FESTIVAL -->
+  <div class="festival">
+    <div class="ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M3 12h18" opacity="0"/><path d="M5 21V8l7-5 7 5v13z"/><path d="M9 21v-6h6v6"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <strong>Shaadi / festival season aa gaya</strong>
+      <p>Blouse, lehenga aur suit ki fitting sabse zyada yahin bigadti hai. Sirf unhi tailors ko dikhaya hai jinhe fitting ka kaam sahi aata hai.</p>
+    </div>
+    <a href="#" class="cta" onclick="setFilter('festival');return false;">Fitting expert dekho</a>
+  </div>
+
+  <!-- LIST -->
+  <div class="sec-head" id="list">
+    <h2>Ilaake ke kaarigar</h2>
+    <span class="count" id="shown-count">11 listings</span>
+  </div>
+  <div class="grid" id="cards"></div>
+
+  <!-- HOW -->
+  <div class="sec-head"><h2>Aise kaam karta hai</h2></div>
+  <div class="steps">
+    <div class="step"><span class="num">01</span><h3>Mohalla chuno</h3><p>Pincode ya mohalla likho — aas-paas ke darzi aur mochi turant dikh jayenge.</p></div>
+    <div class="step"><span class="num">02</span><h3>Kaam se filter karo</h3><p>Fitting expert, ghar se kaam karne wali, festival ready — jo chahiye wahi chuno.</p></div>
+    <div class="step"><span class="num">03</span><h3>Seedha call / WhatsApp</h3><p>Koi app, koi booking jhanjhat nahi. Ek tap pe unke number pe baat karo.</p></div>
+    <div class="step"><span class="num">04</span><h3>Kapde le jao</h3><p>Shop pe jaake ya ghar pe — kaam ho jaye, aur rate pehle se pata.</p></div>
+  </div>
+
+  <!-- OWNER -->
+  <div class="owner">
+    <div class="txt">
+      <span class="free">Bilkul free &middot; app ki zaroorat nahi</span>
+      <h2>Dukandaar ho? Aapko list karna humara kaam.</h2>
+      <p>Aap sirf ek number do. Hamari team shop pe aake photo, kaam aur rate list khud website pe daalegi. Smartphone ho ya na ho — customer aapko seedha call karega.</p>
+    </div>
+    <div class="btns">
+      <a href="#" class="b1">Apna naam likhao</a>
+      <a href="#" class="b2">Team ko bulwao</a>
+    </div>
+  </div>
+
+  <footer>
+    <b>Mohalla Darzi &amp; Mochi</b> &mdash; chhote kaarigaron ko online pehchaan dene ki ek koshish.<br>
+    Yeh ek demo preview hai. Data sample hai.
+  </footer>
+</div>
+
+<div class="note-demo">
+  Demo preview &mdash; yahan dikhaye gaye naam, number aur rating sample hain. Aapke ilaake ka asli data add hone ke baad yahi page live hoga.
+</div>
+
+<script>
+  const DATA = [
+    {n:"Sharma Tailors", t:"darzi", av:"d", area:"Karol Bagh, Gali No. 4", yrs:38, rating:"4.8", rev:214,
+     tags:[["exp","38 saal ka tajurba"],["fit","Fitting expert"],["festival","Festival ready"]],
+     work:"Suit, blazer, pant fitting", rate:"Pant alteration se ₹120", phone:"+911100000001", verified:true, home:false, ladies:false},
+    {n:"Ayesha Ladies Tailor", t:"darzi", av:"d", area:"Ajmal Khan Road", yrs:22, rating:"4.9", rev:341,
+     tags:[["exp","22 saal"],["fit","Blouse & lehenga fitting"],["ladies","Ladies"],["festival","Festival ready"]],
+     work:"Blouse, lehenga, kurti", rate:"Blouse stitching se ₹350", phone:"+911100000002", verified:true, home:false, ladies:true},
+    {n:"Meena (Ghar se silai)", t:"darzi", av:"d", area:"Dev Nagar, Ghar No. 12", yrs:15, rating:"4.9", rev:189,
+     tags:[["home","Ghar se kaam"],["ladies","Ladies"],["fit","Fitting expert"]],
+     work:"Blouse, kurti, alteration", rate:"Blouse ₹300 se", phone:"+911100000003", verified:true, home:true, ladies:true},
+    {n:"Gupta Tailors", t:"darzi", av:"d", area:"Sadar Bazar", yrs:41, rating:"4.6", rev:402,
+     tags:[["exp","41 saal ka tajurba"],["festival","Festival ready"]],
+     work:"School uniform, suit, pant", rate:"Half pant ₹150 se", phone:"+911100000004", verified:true, home:false, ladies:false},
+    {n:"Nazma Ghar Silai", t:"darzi", av:"d", area:"Bapa Nagar", yrs:9, rating:"4.7", rev:96,
+     tags:[["home","Ghar se kaam"],["ladies","Ladies"]],
+     work:"Salwar, kurti, zip change", rate:"Zip change ₹80", phone:"+911100000005", verified:true, home:true, ladies:true},
+    {n:"Raju Mochi", t:"mochi", av:"m", area:"Ajmal Khan Road, nukkad", yrs:30, rating:"4.8", rev:158,
+     tags:[["exp","30 saal ka tajurba"]],
+     work:"Sole, heel, polish, zip", rate:"Sole change ₹200 se", phone:"+911100000006", verified:true, home:false, ladies:false},
+    {n:"Bhola Cobbler", t:"mochi", av:"m", area:"Sadar Bazar signal", yrs:26, rating:"4.5", rev:88,
+     tags:[["exp","26 saal"]],
+     work:"Shoe stitching, polish, bag repair", rate:"Shoe polish ₹30", phone:"+911100000007", verified:false, home:false, ladies:false},
+    {n:"Iqbal Shoe Repair", t:"mochi", av:"m", area:"Karol Bagh, main road", yrs:19, rating:"4.7", rev:120,
+     tags:[["fit","Leather expert"]],
+     work:"Leather shoe restore, heel", rate:"Heel change ₹150", phone:"+911100000008", verified:true, home:false, ladies:false},
+    {n:"Rekha Tailoring (Ghar)", t:"darzi", av:"d", area:"Paharganj", yrs:12, rating:"4.8", rev:143,
+     tags:[["home","Ghar se kaam"],["ladies","Ladies"],["fit","Fitting expert"],["festival","Festival ready"]],
+     work:"Blouse, lehenga fitting", rate:"Blouse ₹400 se", phone:"+911100000009", verified:true, home:true, ladies:true},
+    {n:"Verma Tailors", t:"darzi", av:"d", area:"Fatehpuri", yrs:35, rating:"4.4", rev:210,
+     tags:[["exp","35 saal"]],
+     work:"Kurta, pyjama, pant", rate:"Kurta stitching ₹450", phone:"+911100000010", verified:true, home:false, ladies:false},
+    {n:"Sunita (Ghar se silai)", t:"darzi", av:"d", area:"Qarol Bagh, Gali 9", yrs:7, rating:"4.6", rev:61,
+     tags:[["home","Ghar se kaam"],["ladies","Ladies"]],
+     work:"Frock, kurti, button", rate:"Button lagana ₹20", phone:"+911100000011", verified:false, home:true, ladies:true}
+  ];
+
+  const ICON = {
+    call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+    wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M8.5 9.5c.5 2.5 2.5 4.5 5 5l1-1.2c.3-.3.7-.4 1-.2l1.3.8"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    scis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>'
+  };
+
+  let active = "all";
+
+  function matches(d, f){
+    if(f === "all") return true;
+    if(f === "darzi") return d.t === "darzi";
+    if(f === "mochi") return d.t === "mochi";
+    if(f === "home") return d.home;
+    if(f === "ladies") return d.ladies;
+    if(f === "fitting") return d.tags.some(x => /fitting/i.test(x[1]));
+    if(f === "festival") return d.tags.some(x => x[0] === "festival");
+    return true;
+  }
+
+  function render(){
+    const box = document.getElementById("cards");
+    const rows = DATA.filter(d => matches(d, active));
+    document.getElementById("shown-count").textContent = rows.length + " listings";
+    if(!rows.length){
+      box.innerHTML = '<div class="empty">Is filter pe koi kaarigar nahi mila. Dusra filter try karo.</div>';
+      return;
+    }
+    box.innerHTML = rows.map((d,i) => `
+      <article class="card" style="animation-delay:${i*0.04}s">
+        <div class="card-top">
+          <div class="avatar ${d.av}">${d.n[0]}</div>
+          <div style="flex:1;min-width:0">
+            <div class="card-name">${d.n}</div>
+            <div class="card-sub">
+              ${d.verified ? '<span class="verified">'+ICON.check+' Verified</span>' : '<span style="color:var(--text-faint)">Naya</span>'}
+              <span class="stars">&#9733; ${d.rating} <span>(${d.rev})</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="tags">${d.tags.map(t => `<span class="tag ${t[0]}">${t[1]}</span>`).join("")}</div>
+        <div class="meta">
+          <div class="row">${ICON.pin}<span>${d.area}</span></div>
+          <div class="row">${ICON.scis}<span>${d.work} &middot; <b style="color:var(--text)">${d.rate}</b></span></div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-call" href="tel:${d.phone}">${ICON.call} Call</a>
+          <a class="btn btn-wa" href="https://wa.me/${d.phone.replace('+','')}">${ICON.wa} WhatsApp</a>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function setFilter(f){
+    active = f;
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.filter === f));
+    render();
+    document.getElementById("list").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  document.getElementById("chips").addEventListener("click", e => {
+    const c = e.target.closest(".chip");
+    if(c) setFilter(c.dataset.filter);
+  });
+
+  render();
+</script>
+</body>
+</html>

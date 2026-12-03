@@ -1,0 +1,256 @@
+MOHALLA DARZI & MOCHI — JULES PROMPT PACK (v1 website)
+======================================================
+
+HOW TO USE THIS WITH JULES
+--------------------------
+1. Ek naya GitHub repo banao (khali bhi chalega).
+2. Jules ko us repo se connect karo.
+3. Pehle "COMMON BRIEF" copy karo, phir neeche se EK task ka prompt, dono ko
+   jod ke paste karo. Ek baar mein ek hi task do.
+4. Jules jo pull request (PR) banaye, use padho, preview dekho, theek lage to
+   merge karo. Phir agla task.
+5. Sab tasks ke baad, aakhir mein MASTER PROMPT bhi hai (agar ek hi baar mein
+   sab karana ho — par task-by-task behtar chalta hai).
+
+Zaroori baat: v1 mein DATABASE NAHI chahiye. Shops ka data repo ke andar ek
+JSON file (data/shops.json) se aayega. Yeh jaan-boojh kar hai — kyunki abhi
+data collect ho raha hai. Database aur login baad ke version mein jodenge.
+
+
+======================================================
+COMMON BRIEF  (har task ke saath yeh bhi paste karo)
+======================================================
+Product: "Mohalla Darzi & Mochi" — India ke liye ek hyperlocal directory
+website. Log apne mohalle ke darzi (tailor) aur mochi (cobbler) dhoondh sakte
+hain, aur seedha call/WhatsApp kar sakte hain. Ghar se kaam karne wale
+kaarigar (khaaskar ladies tailors) aur festival-season ke fitting experts ko
+highlight karna hai.
+
+Users: aam log, jisme kuch purani umar ke aur kam technical log hain. Isliye
+UI bilkul simple, bade buttons, saaf bhasha, mobile-first hona chahiye.
+
+v1 mein YEH NAHI chahiye: koi login/auth nahi, koi payment nahi, koi booking
+ya pickup/delivery nahi, koi database nahi, koi external data scraping nahi.
+Call/WhatsApp button se hi baat hoti hai.
+
+Tech stack (iska hi use karo, kuch aur nahi):
+- Next.js 14 (App Router) + TypeScript
+- Tailwind CSS
+- Data: repo ke andar data/shops.json (static)
+- Icons: inline SVG ya lucide-react
+- Map: Leaflet + OpenStreetMap tiles (free, no API key)
+- Deploy target: Vercel
+
+Design guidelines:
+- Mobile-first, mobile par sabse achha dikhe
+- Bade touch targets (min 44px), high contrast, readable font
+- Bhasha: simple Hinglish/English labels (jaise "Dhoondo", "Call karo")
+- Colors: warm/earthy (terracotta + sage + cream). Avoid purple/indigo.
+- Accessibility: proper labels, alt text, keyboard friendly
+
+Code guidelines:
+- Clean, typed, small components
+- No hardcoded secrets anywhere
+- No console errors, no TypeScript errors
+- Har task ke baad app build hona chahiye (npm run build pass ho)
+
+Shop ka data shape (data/shops.json mein yahi fields):
+{
+  "id": "D0001",
+  "name": "Sharma Tailors",
+  "type": "darzi",              // "darzi" | "mochi"
+  "home_based": false,
+  "ladies_tailor": false,
+  "years_experience": 38,
+  "phone": "+9198xxxxxx01",
+  "whatsapp": "+9198xxxxxx01",
+  "address": "Gali No 4, Karol Bagh",
+  "locality": "Karol Bagh",
+  "pincode": "110005",
+  "landmark": "near Metro Gate 3",
+  "lat": 28.6510,
+  "lon": 77.1900,
+  "specialties": ["suit", "pant alteration"],
+  "fitting_skill": 5,           // 1..5
+  "rate_note": "pant alteration 120; suit stitch 1800",
+  "open_hours": "10am-8pm",
+  "languages": ["Hindi", "Punjabi"],
+  "photo_urls": [],
+  "verified": true,
+  "status": "verified"          // "verified" | "pending" | "closed"
+}
+
+
+======================================================
+TASK 1 — Project scaffold + base layout
+======================================================
+Prompt:
+"Set up a new Next.js 14 project (App Router) with TypeScript and Tailwind CSS
+in this repo. Create a base layout with a simple header (site name 'Mohalla
+Darzi & Mochi' and a link 'Apna shop list karo') and a footer. Add warm earthy
+theme colours as Tailwind theme tokens: terracotta (#c2410c), sage (#4d7c0f),
+cream background (#faf6f0), ink text (#2a211a). Use a clean sans font. Make it
+mobile-first and accessible. Add a home page at app/page.tsx with a placeholder
+heading. Ensure `npm run build` passes with no errors."
+
+Done when: repo runs locally with `npm run dev`, header/footer show, build passes.
+
+
+======================================================
+TASK 2 — Data layer + sample shops
+======================================================
+Prompt:
+"Add a typed data layer. Create data/shops.json with 12 realistic SAMPLE shops
+(8 darzi, 4 mochi) using the exact schema in the brief — include a few
+home_based ladies tailors and a couple with years_experience above 30. Create
+lib/shops.ts that defines a Shop TypeScript type and exports getAllShops(),
+getShopById(id), and a searchShops({ query, type, filters }) helper that filters
+by locality/pincode text, type, home_based, ladies_tailor, fitting expert
+(fitting_skill >= 4), and festival ready. Also add a small Node script
+scripts/csv-to-json.mjs that converts a CSV file (columns matching the schema)
+into data/shops.json, so we can import real collected data later. Keep it typed
+and simple. Ensure `npm run build` passes."
+
+Done when: shops.json loads, helper functions work, csv-to-json script runs.
+
+
+======================================================
+TASK 3 — Home page: search + filter chips + results
+======================================================
+Prompt:
+"Build the home page (app/page.tsx). It must have:
+1. A hero section with the headline 'Apne aas-paas ka darzi aur mochi, seedha
+   call karo' and one line of explanation.
+2. A search input where the user types a locality or pincode; results filter
+   live as they type (client-side).
+3. Filter chips: Sab dikhao, Darzi, Mochi, Ghar se kaam, Ladies tailor, Fitting
+   expert, Festival ready. Only one active at a time; active chip is visually
+   highlighted.
+4. A results grid of ShopCard components. Show a friendly empty state when no
+   shop matches.
+Use the searchShops() helper from lib/shops.ts. Keep everything client-side
+(no API calls). Make it fully responsive and mobile-first."
+
+Done when: search and chips both filter the grid correctly; empty state shows.
+
+
+======================================================
+TASK 4 — ShopCard + shop detail page
+======================================================
+Prompt:
+"Create a ShopCard component used in the home grid. It shows: shop name,
+darzi/mochi indicator, verified badge if verified, star rating from
+fitting_skill, tags (Ghar se kaam / Ladies tailor / Fitting expert / Festival
+ready / years_experience like '38 saal ka tajurba'), locality, rate_note, and
+two big buttons: 'Call' (tel: link) and 'WhatsApp' (wa.me link). Make the whole
+card link to the shop detail page.
+Then create app/shop/[id]/page.tsx that shows the full details of one shop:
+name, address + landmark, open hours, languages, specialties, rate_note, a map
+placeholder (Leaflet map comes in the next task), and the Call/WhatsApp
+buttons. Handle an unknown id with a proper 404 / not-found page."
+
+Done when: clicking a card opens the detail page; call/WhatsApp links work.
+
+
+======================================================
+TASK 5 — Map view
+======================================================
+Prompt:
+"Add a map using Leaflet with OpenStreetMap tiles (no API key). Create a
+MapView component that takes a list of shops and shows a pin for each, colour
+coded: darzi = terracotta, mochi = sage. Clicking a pin shows a small popup
+with the shop name and a link to its detail page. Put this map on the home page
+below the hero (showing the currently filtered shops) and also on the shop
+detail page (single pin). Make sure Leaflet is loaded client-side only (dynamic
+import with ssr:false) so the build does not break. Add proper attribution for
+OpenStreetMap. Ensure `npm run build` passes."
+
+Done when: map renders, pins match filtered results, no SSR build errors.
+
+
+======================================================
+TASK 6 — "Apna shop list karo" (owner request form)
+======================================================
+Prompt:
+"Create a page app/add-shop/page.tsx with a simple form for shop owners: name,
+darzi/mochi, ghar se kaam karte ho (yes/no), ladies tailor (yes/no), kitne saal
+ka tajurba, phone, WhatsApp, address, locality, pincode, landmark, specialties,
+open hours, languages. Big touch-friendly inputs, plain Hinglish labels, clear
+success message after submit ('Dhanyavaad! Hamari team aapko call karegi.').
+On submit, POST to an API route app/api/shop-request/route.ts that appends the
+submission to data/requests.json (create it if missing). Add basic validation
+(phone must be 10 digits, name required). Do NOT add a database. Ensure
+`npm run build` passes."
+
+Done when: form validates, submits, and writes to data/requests.json.
+
+
+======================================================
+TASK 7 — Reviews (apne reviews, Google ke nahi)
+======================================================
+Prompt:
+"Add a simple review system. On the shop detail page, show a list of reviews
+(name, rating 1-5, short comment, date) and an average rating. Add a small
+'Review do' form (name, rating stars, comment) that POSTs to
+app/api/review/route.ts and appends to data/reviews.json. Show only reviews
+whose shop_id matches. Keep it lightweight — no auth, no database. If a shop
+has no reviews yet, show 'Abhi koi review nahi — pehla review aap do'. Ensure
+`npm run build` passes."
+
+Done when: reviews save and display per shop; average rating computes.
+
+
+======================================================
+TASK 8 — Multilingual labels + polish + deploy config
+======================================================
+Prompt:
+"Add lightweight multilingual support for three languages: English, Hindi
+(Devanagari) and Gujarati. Put UI strings in a simple dictionary
+(lib/i18n.ts) with keys for headings, buttons, filter chips and form labels.
+Add a language switcher in the header (EN / हिंदी / ગુજરાતી) that switches
+labels without reloading. Keep shop data (names etc.) as-is. Then do a final
+polish pass: consistent spacing, focus states for keyboard users, alt text on
+images, no layout shift, and add a vercel.json / README with deploy steps.
+Ensure `npm run build` passes with no TypeScript errors."
+
+Done when: language switch works on all pages; build passes; README has steps.
+
+
+======================================================
+MASTER PROMPT  (one-shot; task-by-task behtar hai, par yeh bhi chalega)
+======================================================
+"Build a Next.js 14 (App Router, TypeScript, Tailwind) hyperlocal directory
+website called 'Mohalla Darzi & Mochi' for India. People find their local
+tailor (darzi) and cobbler (mochi) and call/WhatsApp them directly. No login,
+no payments, no booking, no database — shop data comes from a static
+data/shops.json file with the schema given below.
+
+Pages and features:
+- Home: hero, a locality/pincode search box, filter chips (Sab dikhao, Darzi,
+  Mochi, Ghar se kaam, Ladies tailor, Fitting expert, Festival ready), a
+  Leaflet + OpenStreetMap map of results (darzi = terracotta pins, mochi = sage
+  pins), and a responsive grid of shop cards.
+- Shop detail page (/shop/[id]): full details, map pin, Call (tel:) and
+  WhatsApp (wa.me) buttons.
+- Add shop page (/add-shop): form for owners, posts to /api/shop-request which
+  appends to data/requests.json.
+- Simple per-shop reviews stored in data/reviews.json via /api/review.
+- Lightweight EN / Hindi / Gujarati language switcher.
+
+Mobile-first, big touch targets, warm earthy palette (terracotta #c2410c, sage
+#4d7c0f, cream #faf6f0), accessible, no external scraping, no hardcoded
+secrets. Provide a scripts/csv-to-json.mjs to import collected CSV data.
+Ensure `npm run build` passes with no errors.
+
+Shop schema: id, name, type ('darzi'|'mochi'), home_based, ladies_tailor,
+years_experience, phone, whatsapp, address, locality, pincode, landmark, lat,
+lon, specialties[], fitting_skill (1-5), rate_note, open_hours, languages[],
+photo_urls[], verified, status ('verified'|'pending'|'closed')."
+
+======================================================
+NOTE
+======================================================
+Yeh prompts website (frontend + simple API routes) ke liye hain. Jab aapka
+Vadodara ka data aa jaye, usko CSV se data/shops.json mein daal do — website
+turant us data pe chal jayegi. Database, login aur admin panel agle version
+mein jodenge.

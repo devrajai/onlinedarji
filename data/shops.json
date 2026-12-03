@@ -1,0 +1,378 @@
+[
+  {
+    "id": "D0001",
+    "name": "Sharma Tailors",
+    "type": "darzi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 38,
+    "phone": "+919800000001",
+    "whatsapp": "+919800000001",
+    "address": "Gali No 4, near Metro Gate 3",
+    "locality": "Alkapuri",
+    "pincode": "390007",
+    "landmark": "near Metro Gate 3",
+    "lat": 22.311,
+    "lon": 73.173,
+    "specialties": [
+      "suit",
+      "blazer",
+      "pant alteration"
+    ],
+    "fitting_skill": 5,
+    "rate_note": "pant alteration 120; suit stitch 1800",
+    "open_hours": "10am-8pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "D0002",
+    "name": "Ayesha Ladies Tailor",
+    "type": "darzi",
+    "home_based": false,
+    "ladies_tailor": true,
+    "years_experience": 22,
+    "phone": "+919800000002",
+    "whatsapp": "+919800000002",
+    "address": "Shop 3, Sayajigunj main road",
+    "locality": "Sayajigunj",
+    "pincode": "390005",
+    "landmark": "opposite bus depot",
+    "lat": 22.312,
+    "lon": 73.181,
+    "specialties": [
+      "blouse",
+      "lehenga",
+      "kurti"
+    ],
+    "fitting_skill": 5,
+    "rate_note": "blouse stitching from 350",
+    "open_hours": "10am-8pm",
+    "languages": [
+      "Hindi",
+      "Gujarati",
+      "Urdu"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "D0003",
+    "name": "Meena (ghar se silai)",
+    "type": "darzi",
+    "home_based": true,
+    "ladies_tailor": true,
+    "years_experience": 15,
+    "phone": "+919800000003",
+    "whatsapp": "+919800000003",
+    "address": "Ghar No 12, Dev Nagar",
+    "locality": "Karelibaug",
+    "pincode": "390018",
+    "landmark": "opposite primary school",
+    "lat": 22.323,
+    "lon": 73.193,
+    "specialties": [
+      "blouse",
+      "kurti",
+      "zip change"
+    ],
+    "fitting_skill": 5,
+    "rate_note": "blouse 300; zip change 80",
+    "open_hours": "9am-7pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "D0004",
+    "name": "Gupta Tailors",
+    "type": "darzi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 41,
+    "phone": "+919800000004",
+    "whatsapp": "+919800000004",
+    "address": "Raopura main bazaar",
+    "locality": "Raopura",
+    "pincode": "390001",
+    "landmark": "near tower",
+    "lat": 22.301,
+    "lon": 73.205,
+    "specialties": [
+      "school uniform",
+      "suit",
+      "pant"
+    ],
+    "fitting_skill": 4,
+    "rate_note": "half pant from 150",
+    "open_hours": "9am-9pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "D0005",
+    "name": "Patel Tailors",
+    "type": "darzi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 33,
+    "phone": "+919800000007",
+    "whatsapp": "+919800000007",
+    "address": "Mandvi bazaar, near old gate",
+    "locality": "Mandvi",
+    "pincode": "390001",
+    "landmark": "near old gate",
+    "lat": 22.298,
+    "lon": 73.209,
+    "specialties": [
+      "kurta",
+      "pyjama",
+      "pant"
+    ],
+    "fitting_skill": 4,
+    "rate_note": "kurta stitching 450",
+    "open_hours": "9am-8pm",
+    "languages": [
+      "Gujarati",
+      "Hindi"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "D0006",
+    "name": "Nazma Ghar Silai",
+    "type": "darzi",
+    "home_based": true,
+    "ladies_tailor": true,
+    "years_experience": 9,
+    "phone": "+919800000008",
+    "whatsapp": "+919800000008",
+    "address": "Block B, Sama",
+    "locality": "Sama",
+    "pincode": "390022",
+    "landmark": "near water tank",
+    "lat": 22.339,
+    "lon": 73.19,
+    "specialties": [
+      "salwar",
+      "kurti",
+      "zip change"
+    ],
+    "fitting_skill": 4,
+    "rate_note": "zip change 80",
+    "open_hours": "10am-6pm",
+    "languages": [
+      "Hindi",
+      "Gujarati",
+      "Urdu"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "D0007",
+    "name": "Rekha Tailoring (Ghar)",
+    "type": "darzi",
+    "home_based": true,
+    "ladies_tailor": true,
+    "years_experience": 12,
+    "phone": "+919800000009",
+    "whatsapp": "+919800000009",
+    "address": "Manjalpur, near Shanti Park",
+    "locality": "Manjalpur",
+    "pincode": "390011",
+    "landmark": "near Shanti Park",
+    "lat": 22.278,
+    "lon": 73.187,
+    "specialties": [
+      "blouse",
+      "lehenga fitting",
+      "kurti"
+    ],
+    "fitting_skill": 5,
+    "rate_note": "blouse from 400",
+    "open_hours": "10am-7pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "D0008",
+    "name": "Verma Tailors",
+    "type": "darzi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 35,
+    "phone": "+919800000010",
+    "whatsapp": "+919800000010",
+    "address": "Fatehgunj, main road",
+    "locality": "Fatehgunj",
+    "pincode": "390002",
+    "landmark": "near college",
+    "lat": 22.316,
+    "lon": 73.188,
+    "specialties": [
+      "kurta",
+      "pyjama",
+      "pant"
+    ],
+    "fitting_skill": 4,
+    "rate_note": "pyjama 300",
+    "open_hours": "10am-8pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "M0001",
+    "name": "Raju Mochi",
+    "type": "mochi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 30,
+    "phone": "+919800000005",
+    "whatsapp": "+919800000005",
+    "address": "Nukkad, Manjalpur main road",
+    "locality": "Manjalpur",
+    "pincode": "390011",
+    "landmark": "opposite chemist",
+    "lat": 22.276,
+    "lon": 73.189,
+    "specialties": [
+      "sole",
+      "heel",
+      "polish",
+      "zip"
+    ],
+    "fitting_skill": 4,
+    "rate_note": "sole change from 200; polish 30",
+    "open_hours": "8am-9pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "M0002",
+    "name": "Iqbal Shoe Repair",
+    "type": "mochi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 19,
+    "phone": "+919800000006",
+    "whatsapp": "+919800000006",
+    "address": "Gotri Road, near society gate",
+    "locality": "Gotri",
+    "pincode": "390021",
+    "landmark": "near society gate",
+    "lat": 22.325,
+    "lon": 73.14,
+    "specialties": [
+      "leather restore",
+      "heel",
+      "bag repair"
+    ],
+    "fitting_skill": 5,
+    "rate_note": "heel change 150",
+    "open_hours": "9am-8pm",
+    "languages": [
+      "Hindi",
+      "Gujarati",
+      "Urdu"
+    ],
+    "photo_urls": [],
+    "verified": false,
+    "status": "pending"
+  },
+  {
+    "id": "M0003",
+    "name": "Bhola Cobbler",
+    "type": "mochi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 26,
+    "phone": "+919800000011",
+    "whatsapp": "+919800000011",
+    "address": "Karelibaug cross road",
+    "locality": "Karelibaug",
+    "pincode": "390018",
+    "landmark": "near bus stop",
+    "lat": 22.322,
+    "lon": 73.196,
+    "specialties": [
+      "shoe stitching",
+      "polish",
+      "bag repair"
+    ],
+    "fitting_skill": 4,
+    "rate_note": "polish 30",
+    "open_hours": "8am-8pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": true,
+    "status": "verified"
+  },
+  {
+    "id": "M0004",
+    "name": "Suresh Mochi",
+    "type": "mochi",
+    "home_based": false,
+    "ladies_tailor": false,
+    "years_experience": 14,
+    "phone": "+919800000012",
+    "whatsapp": "+919800000012",
+    "address": "Waghodia Road, near society",
+    "locality": "Waghodia Road",
+    "pincode": "390019",
+    "landmark": "near society gate",
+    "lat": 22.309,
+    "lon": 73.235,
+    "specialties": [
+      "sole",
+      "heel",
+      "sandal repair"
+    ],
+    "fitting_skill": 3,
+    "rate_note": "sole 180",
+    "open_hours": "9am-8pm",
+    "languages": [
+      "Hindi",
+      "Gujarati"
+    ],
+    "photo_urls": [],
+    "verified": false,
+    "status": "pending"
+  }
+]

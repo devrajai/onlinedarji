@@ -110,7 +110,7 @@ async function callModel(model, shop) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: promptFor(shop) }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 220 },
+        generationConfig: { temperature: 0.2, maxOutputTokens: 800 },
       }),
     }
   );
@@ -127,16 +127,34 @@ async function callModel(model, shop) {
     data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ||
     "";
 
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) throw new Error("no JSON in response");
+  // Strip markdown fences, then try to read the JSON object.
+  const cleaned = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+  const match = cleaned.match(/\{[\s\S]*\}/);
 
-  const parsed = JSON.parse(match[0]);
-  return {
-    description: String(parsed.description || "").slice(0, 300),
-    tags: Array.isArray(parsed.tags)
-      ? parsed.tags.slice(0, 5).map((t) => String(t).slice(0, 30))
-      : [],
-  };
+  if (match) {
+    try {
+      const parsed = JSON.parse(match[0]);
+      const description = String(parsed.description || "").trim();
+      if (description) {
+        return {
+          description: description.slice(0, 300),
+          tags: Array.isArray(parsed.tags)
+            ? parsed.tags.slice(0, 5).map((t) => String(t).slice(0, 30))
+            : [],
+        };
+      }
+    } catch {
+      /* fall through to raw text */
+    }
+  }
+
+  // Model replied in prose instead of JSON — keep the prose rather than fail.
+  const prose = cleaned.replace(/\s+/g, " ").trim();
+  if (prose.length >= 15) {
+    return { description: prose.slice(0, 300), tags: [] };
+  }
+
+  throw new Error("empty response (" + text.length + " chars)");
 }
 
 // Build the model queue: explicit env, then discovered, then known fallbacks.

@@ -28,7 +28,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "D0002",
@@ -60,7 +61,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "D0003",
@@ -91,7 +93,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "D0004",
@@ -122,7 +125,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "D0005",
@@ -153,7 +157,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "D0006",
@@ -185,7 +190,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "D0007",
@@ -216,7 +222,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "D0008",
@@ -247,7 +254,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "M0001",
@@ -279,7 +287,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "M0002",
@@ -311,7 +320,8 @@
     ],
     "photo_urls": [],
     "verified": false,
-    "status": "pending"
+    "status": "pending",
+    "sample": true
   },
   {
     "id": "M0003",
@@ -342,7 +352,8 @@
     ],
     "photo_urls": [],
     "verified": true,
-    "status": "verified"
+    "status": "verified",
+    "sample": true
   },
   {
     "id": "M0004",
@@ -373,6 +384,7 @@
     ],
     "photo_urls": [],
     "verified": false,
-    "status": "pending"
+    "status": "pending",
+    "sample": true
   }
 ]

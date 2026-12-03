@@ -29,7 +29,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Sharma Tailors Alkapuri 390007 mein. Suit, blazer, aur pant alteration specialist. Open 10am-8pm. Hindi, Gujarati. 38 years experience.",
+    "tags": [
+      "darzi",
+      "suit",
+      "blazer",
+      "alteration",
+      "Alkapuri"
+    ]
   },
   {
     "id": "D0002",
@@ -62,7 +70,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Ayesha Ladies Tailor in Sayajigunj 390005. Specializes in blouse, lehenga, kurti. Blouse stitching from 350. Khula 10am se 8pm tak.",
+    "tags": [
+      "blouse",
+      "lehenga",
+      "kurti",
+      "ladies tailor",
+      "sayajigunj"
+    ]
   },
   {
     "id": "D0003",
@@ -94,7 +110,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Meena ladies darzi Karelibaug (390018) mein ghar se kaam karti hai. Blouse aur kurti fitting expert hai. 9am-7pm khula hai.",
+    "tags": [
+      "darzi",
+      "blouse",
+      "kurti",
+      "ladies tailor",
+      "ghar se kaam"
+    ]
   },
   {
     "id": "D0004",
@@ -126,7 +150,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Gupta Tailors Raopura me school uniform, suit aur pant silte hai. Open 9am-9pm. Half pant 150 se shuru.",
+    "tags": [
+      "school uniform",
+      "suit",
+      "pant",
+      "darzi",
+      "Raopura"
+    ]
   },
   {
     "id": "D0005",
@@ -158,7 +190,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Mandvi me 33 years exp wala Patel Tailors. Kurta, pyjama aur pant stitching ke liye best. Open 9am-8pm.",
+    "tags": [
+      "kurta",
+      "pant",
+      "pyjama",
+      "mandvi",
+      "darzi"
+    ]
   },
   {
     "id": "D0006",
@@ -191,7 +231,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Nazma Ghar Silai Sama 390022 mein ladies darzi hai. 9 saal ka anubhav, salwar, kurti aur zip change expert. 10am-6pm khula hai.",
+    "tags": [
+      "darzi",
+      "salwar",
+      "kurti",
+      "ladies tailor",
+      "zip change"
+    ]
   },
   {
     "id": "D0007",
@@ -223,7 +271,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Rekha Tailoring Manjalpur me 12 saal se ladies blouse, lehenga aur kurti banati hai. Ghar se chalti hai, 10am-7pm khuli hai.",
+    "tags": [
+      "darzi",
+      "blouse",
+      "kurti",
+      "lehenga",
+      "ladies tailor"
+    ]
   },
   {
     "id": "D0008",
@@ -255,7 +311,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Verma Tailors Fatehgunj (390002) mein 35 saal ka anubhav. Kurta, pyjama (Rs 300) aur pant banate hain. Open 10am-8pm.",
+    "tags": [
+      "darzi",
+      "kurta",
+      "pyjama",
+      "pant",
+      "Fatehgunj"
+    ]
   },
   {
     "id": "M0001",
@@ -288,7 +352,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Raju Mochi Manjalpur 390011 mein 30 saal se sole, heel, polish aur zip ka kaam karte hain. Open 8am-9pm.",
+    "tags": [
+      "mochi",
+      "sole",
+      "heel",
+      "polish",
+      "zip"
+    ]
   },
   {
     "id": "M0002",
@@ -321,7 +393,15 @@
     "photo_urls": [],
     "verified": false,
     "status": "pending",
-    "sample": true
+    "sample": true,
+    "description": "Iqbal Shoe Repair Gotri 390021 mein 19 saal ka experience. Heel change 150. Leather restore, heel, bag repair specialist. Open 9am-8pm.",
+    "tags": [
+      "mochi",
+      "leather restore",
+      "heel",
+      "bag repair",
+      "Gotri"
+    ]
   },
   {
     "id": "M0003",
@@ -353,7 +433,15 @@
     "photo_urls": [],
     "verified": true,
     "status": "verified",
-    "sample": true
+    "sample": true,
+    "description": "Bhola Mochi Karelibaug (390018) mein 26 saal se shoe stitching, polish aur bag repair karte hain. Open 8am-8pm.",
+    "tags": [
+      "mochi",
+      "shoe stitching",
+      "polish",
+      "bag repair",
+      "Karelibaug"
+    ]
   },
   {
     "id": "M0004",
@@ -385,6 +473,14 @@
     "photo_urls": [],
     "verified": false,
     "status": "pending",
-    "sample": true
+    "sample": true,
+    "description": "Suresh Mochi Waghodia Road 390019 par sole, heel aur sandal repair karte hain. Open 9am-8pm. Hindi aur Gujarati bolte hain.",
+    "tags": [
+      "mochi",
+      "sole",
+      "heel",
+      "sandal",
+      "repair"
+    ]
   }
 ]

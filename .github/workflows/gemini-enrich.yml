@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "data/shops.json"
+      - "scripts/gemini-enrich.mjs"
 
 permissions:
   contents: write

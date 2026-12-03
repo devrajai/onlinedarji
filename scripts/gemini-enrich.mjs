@@ -149,16 +149,24 @@ modelQueue = [...new Set([...modelQueue, ...discovered, ...FALLBACK_MODELS])];
 
 console.log("model queue: " + modelQueue.slice(0, 5).join(" -> "));
 
-let activeModel = modelQueue[0];
+let activeModel = null;
 let changed = 0;
 let failed = 0;
+let quotaBlocked = false;
 
 for (const shop of shops) {
+  if (quotaBlocked) break;
   if (!FORCE && shop.description) continue;
 
-  let done = false;
+  // Always try the model that last worked first, then walk the rest.
+  const candidates = activeModel
+    ? [activeModel, ...modelQueue.filter((m) => m !== activeModel)]
+    : modelQueue;
 
-  for (const model of modelQueue) {
+  let done = false;
+  let sawQuota = false;
+
+  for (const model of candidates) {
     try {
       const { description, tags } = await callModel(model, shop);
       if (description) {
@@ -167,29 +175,42 @@ for (const shop of shops) {
         changed++;
         if (model !== activeModel) {
           activeModel = model;
-          console.log("switched to model: " + model);
+          console.log("using model: " + model);
         }
         console.log("ok   " + shop.id + " " + shop.name);
         done = true;
       }
       break;
     } catch (err) {
-      const retryable = err.status === 404 || err.status === 400;
-      if (!retryable) {
-        console.warn("fail " + shop.id + ": " + err.message);
-        break;
+      if (err.status === 429) {
+        sawQuota = true;
+        continue;
       }
-      // model gone — try the next one
+      if (err.status === 404 || err.status === 400) {
+        continue;
+      }
+      console.warn("fail " + shop.id + ": " + err.message);
+      break;
     }
   }
 
-  if (!done) failed++;
-  await new Promise((r) => setTimeout(r, 350));
+  if (!done) {
+    failed++;
+    if (sawQuota) {
+      quotaBlocked = true;
+      console.warn(
+        "quota exhausted on every available model - stopping early. " +
+          "The website keeps working with the existing data."
+      );
+    }
+  }
+
+  await new Promise((r) => setTimeout(r, 700));
 }
 
 writeFileSync(PATH, JSON.stringify(shops, null, 2) + "\n", "utf8");
 console.log(
-  "done. model=" + activeModel + " updated=" + changed + " failed=" + failed + " total=" + shops.length
+  "done. model=" + (activeModel || "none") + " updated=" + changed + " failed=" + failed + " total=" + shops.length
 );
 
 if (failed > 0 && changed === 0) process.exit(1);

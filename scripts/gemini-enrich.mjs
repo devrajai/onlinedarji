@@ -172,8 +172,15 @@ let changed = 0;
 let failed = 0;
 let quotaBlocked = false;
 
+const startedAt = Date.now();
+const TIME_BUDGET_MS = 100000; // stop early rather than burn runner minutes
+
 for (const shop of shops) {
   if (quotaBlocked) break;
+  if (Date.now() - startedAt > TIME_BUDGET_MS) {
+    console.warn("time budget reached - stopping. Remaining shops stay as-is.");
+    break;
+  }
   if (!FORCE && shop.description) continue;
 
   // Always try the model that last worked first, then walk the rest.
@@ -204,7 +211,7 @@ for (const shop of shops) {
         sawQuota = true;
         continue;
       }
-      if (err.status === 404 || err.status === 400) {
+      if (err.status === 404 || err.status === 400 || err.status === 500 || err.status === 503) {
         continue;
       }
       console.warn("fail " + shop.id + ": " + err.message);
@@ -231,4 +238,11 @@ console.log(
   "done. model=" + (activeModel || "none") + " updated=" + changed + " failed=" + failed + " total=" + shops.length
 );
 
-if (failed > 0 && changed === 0) process.exit(1);
+if (changed === 0) {
+  console.warn(
+    "Enrichment skipped: no model could be used with this key right now " +
+      "(quota, availability or retirement). This is not a build failure - " +
+      "the website runs entirely from data/shops.json with no API key."
+  );
+}
+process.exit(0);
